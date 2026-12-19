@@ -50,7 +50,15 @@ TypeScript, six automated tests and Android, iOS and web bundle exports passed i
 
 ## Upload to GitHub
 
-Create an empty repository on GitHub. This project already has a local Git repository. From the project directory, replace the URL below with your repository URL.
+Create an empty repository on GitHub. The workspace project has a local Git repository. The downloadable ZIP contains source files without Git history. If you extracted the ZIP, run the following first.
+
+```sh
+git init -b main
+git add .
+git commit -m "Add Silk Road Kitchen"
+```
+
+From the project directory, replace the URL below with your repository URL.
 
 ```sh
 git status
