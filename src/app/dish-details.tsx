@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { Image } from 'react-native';
-import { Page, Title, Copy, Button } from '../../ui';
-import { getMenuItem, formatUZS } from '../../domain/menu';
-import { artFor } from '../../art';
-import { useApp } from '../../state';
+import { Page, Title, Copy, Button } from '../ui';
+import { getMenuItem, formatUZS } from '../domain/menu';
+import { artFor } from '../art';
+import { useApp } from '../state';
 export default function Dish() {
   const {id} = useLocalSearchParams<{id:string}>();
   const {addItem}=useApp();

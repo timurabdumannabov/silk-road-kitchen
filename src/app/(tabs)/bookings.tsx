@@ -13,7 +13,7 @@ export default function Bookings() {
     {mine.map(b=><Card key={b.id}><Copy>{dateLabel(b.date)} · {b.time}</Copy>
       <Copy>Table {b.tableNumber} · {b.guests} guests</Copy><Copy>Status: {b.status}</Copy>
       {b.preOrder ? <Copy>Pre-order: {formatUZS(b.preOrder.total)}</Copy>:null}
-      <Button secondary onPress={()=>router.push({pathname:'/booking/[id]',params:{id:b.id}})}>View details</Button>
+      <Button secondary onPress={()=>router.push({pathname:'/booking-details',params:{id:b.id}})}>View details</Button>
     </Card>)}
     <Button onPress={()=>router.push('/book')}>Book a table</Button>
   </Page>;

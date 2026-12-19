@@ -19,7 +19,7 @@ export default function PreOrder() {
     try {
       const booking=createBooking(draft,draft.customer,items,bookings);
       setBookings(b=>[...b,booking]); setCart({}); setDraft(null);
-      router.replace({pathname:'/confirmed/[id]',params:{id:booking.id}});
+      router.replace({pathname:'/confirmation',params:{id:booking.id}});
     } catch(e) { setError(e instanceof Error?e.message:'Could not confirm booking.'); }
   }
   return <Page><Title>Pre-order</Title>

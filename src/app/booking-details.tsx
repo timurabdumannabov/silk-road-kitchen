@@ -1,9 +1,9 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import { Page, Title, Copy, Button, Card } from '../../ui';
-import { useApp } from '../../state';
-import { dateLabel } from '../../domain/booking';
-import { formatUZS } from '../../domain/menu';
+import { Page, Title, Copy, Button, Card } from '../ui';
+import { useApp } from '../state';
+import { dateLabel } from '../domain/booking';
+import { formatUZS } from '../domain/menu';
 export default function BookingDetails() {
   const {id}=useLocalSearchParams<{id:string}>();
   const {bookings,setBookings}=useApp();

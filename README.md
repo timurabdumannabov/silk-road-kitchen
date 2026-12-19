@@ -67,3 +67,15 @@ git push -u origin main
 ```
 
 If `origin` already exists, inspect it with `git remote -v` and use the intended repository. Submit the repository link and an app screenshot to eClass as described in the lab.
+
+## GitHub Pages
+
+The public web build uses static Expo Router pages. To rebuild for this repository in PowerShell, set the environment variable before exporting.
+
+```powershell
+$env:GITHUB_PAGES = "1"
+npx expo export --platform web
+Remove-Item Env:GITHUB_PAGES
+```
+
+Publish the contents of `dist/` to the `gh-pages` branch with a `.nojekyll` file at its root. GitHub Pages serves that branch from the repository root. Bookings remain local to each browser.
