@@ -5,7 +5,7 @@ import { Page, Title, Copy, Button, Card, colors } from '../ui';
 import { addDays, dateLabel, findFreeTable, localDate, nextFriday, slotDate, suggestAlternativeTime, timeSlots } from '../domain/booking';
 import { useApp } from '../state';
 export default function Book() {
-  const {bookings,ready} = useApp();
+  const {bookings,ready,setDraft} = useApp();
   const [date,setDate]=useState(localDate(nextFriday()));
   const [time,setTime]=useState('19:00');
   const [guests,setGuests]=useState(4);
@@ -20,7 +20,8 @@ export default function Book() {
     const slot={date,time,guests};
     const table=findFreeTable(slot,bookings);
     if (!table) {setMessage('No suitable table is available.');setAlternative(suggestAlternativeTime(slot,bookings));return;}
-    router.push({pathname:'/preorder',params:{date,time,guests:String(guests),name:name.trim(),phone:phone.trim()}});
+    setDraft({...slot,customer:{name:name.trim(),phone:phone.trim()}});
+    router.push('/preorder');
   }
   return <Page><Title>Book a table</Title><Copy>Choose a date and time for your visit.</Copy>
     <Card><Copy>Date · {dateLabel(date)}</Copy><View style={{flexDirection:'row',flexWrap:'wrap',gap:8}}>
@@ -46,4 +47,3 @@ function Choice({label,selected,onPress}:{label:string;selected:boolean;onPress:
   return <Pressable accessibilityRole="button" accessibilityState={{selected}} onPress={onPress} style={{padding:10,borderRadius:10,backgroundColor:selected?colors.ink:colors.white,borderWidth:1,borderColor:colors.line}}>
     <Text style={{fontSize:16,fontWeight:'600',color:selected?colors.white:colors.ink}}>{label}</Text></Pressable>;
 }
-

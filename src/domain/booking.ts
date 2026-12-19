@@ -53,3 +53,31 @@ export function sampleBookings(now = new Date()): Booking[] {
 }
 
 
+
+export function makePreOrder(items: OrderItem[], date: string, time: string): PreOrder | undefined {
+  if (!items.length) return undefined;
+  if (items.some(i=>!Number.isInteger(i.quantity) || i.quantity<1)) throw new Error('Invalid quantity.');
+  const minutes=Math.max(...items.map(i=>i.item.preparationMinutes));
+  return {
+    items:items.map(i=>({...i,item:{...i.item}})),
+    total:items.reduce((sum,i)=>sum+i.item.price*i.quantity,0),
+    startCookingAt:new Date(slotDate(date,time).getTime()-minutes*60000).toISOString()
+  };
+}
+export function sendPreOrderToKitchen(bookingId: string, preOrder: PreOrder) {
+  // Local simulation. The receipt and complete order are saved with the booking.
+  return {receipt:'KITCHEN-'+bookingId, accepted:true, items:preOrder.items, startCookingAt:preOrder.startCookingAt};
+}
+export function createBooking(slot: Slot, customer: Customer, items: OrderItem[], bookings: Booking[], now = new Date()): Booking {
+  const when=slotDate(slot.date,slot.time).getTime();
+  if (!Number.isFinite(when) || when<=now.getTime() || !timeSlots().includes(slot.time)) throw new Error('Choose a valid future time.');
+  if (!Number.isInteger(slot.guests) || slot.guests<1 || slot.guests>8) throw new Error('Choose between 1 and 8 guests.');
+  if (!customer.name.trim() || customer.phone.trim().length<5) throw new Error('Enter your name and phone.');
+  if (items.length && when-now.getTime()<120*60000) throw new Error('Pre-orders require at least 2 hours notice. Remove dishes or choose a later time.');
+  const table=findFreeTable(slot,bookings);
+  if (!table) throw new Error('This table is no longer available. Please choose another time.');
+  const id=now.getTime().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  const preOrder=makePreOrder(items,slot.date,slot.time);
+  const kitchen=preOrder ? sendPreOrderToKitchen(id,preOrder) : undefined;
+  return {...slot,id,customer:{name:customer.name.trim(),phone:customer.phone.trim()},tableNumber:table.number,status:'confirmed',preOrder,kitchenReceipt:kitchen?.receipt};
+}
