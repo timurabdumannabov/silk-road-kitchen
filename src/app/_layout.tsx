@@ -1,4 +1,5 @@
 import { Stack } from 'expo-router';
+import { AppProvider } from '../state';
 export default function Layout() {
-  return <Stack screenOptions={{headerShown:false}}><Stack.Screen name="(tabs)" /></Stack>;
+  return <AppProvider><Stack screenOptions={{headerShown:false}}><Stack.Screen name="(tabs)" /></Stack></AppProvider>;
 }
