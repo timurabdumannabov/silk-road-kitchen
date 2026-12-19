@@ -4,7 +4,7 @@ import { Text, View } from 'react-native';
 import { Page, Title, Copy, Button, Card, colors } from '../ui';
 import { useApp } from '../state';
 import { formatUZS, menu } from '../domain/menu';
-import { createBooking, slotDate, type OrderItem } from '../domain/booking';
+import { createBooking, findFreeTable, slotDate, type OrderItem } from '../domain/booking';
 export default function PreOrder() {
   const {draft,cart,setCart,bookings,setBookings,setDraft,ready}=useApp();
   const [error,setError]=useState('');
@@ -23,7 +23,7 @@ export default function PreOrder() {
     } catch(e) { setError(e instanceof Error?e.message:'Could not confirm booking.'); }
   }
   return <Page><Title>Pre-order</Title>
-    {draft ? <Copy>{draft.date} · {draft.time} · {draft.guests} guests</Copy> : <Copy>Add dishes now, then choose a table.</Copy>}
+    {draft ? <Copy>{draft.date} · {draft.time} · {draft.guests} guests · Table {findFreeTable(draft,bookings)?.number ?? 'unavailable'}</Copy> : <Copy>Add dishes now, then choose a table.</Copy>}
     {items.map(({item,quantity:q})=><Card key={item.id}>
       <Text style={{fontSize:21,fontWeight:'700',color:colors.ink}}>{item.name}</Text>
       <Copy>{formatUZS(item.price*q)}</Copy>
