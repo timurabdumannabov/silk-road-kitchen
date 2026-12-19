@@ -1,4 +1,5 @@
-# Pre-order and confirmation
-1. Implement pre-order and confirmation.
-2. Add checks for the acceptance criteria.
-3. Validate and merge the phase.
+# Preorder plan
+1. Build the shared cart and quantity controls.
+2. Calculate totals and cooking start time, enforcing two hours notice.
+3. Recheck availability, create the booking and simulate kitchen acceptance.
+4. Show confirmation details and run scenario tests.

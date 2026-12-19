@@ -14,7 +14,11 @@ export function localDate(date: Date) {
 }
 export function slotDate(date: string, time: string) { return new Date(date+'T'+time+':00'); }
 export function addDays(date: Date, count: number) { const result = new Date(date); result.setDate(result.getDate()+count); return result; }
-export function nextFriday(now = new Date()) { return addDays(now,(5-now.getDay()+7)%7); }
+export function nextFriday(now = new Date()) {
+  let days=(5-now.getDay()+7)%7;
+  if (days===0 && now.getHours()>=19) days=7;
+  return addDays(now,days);
+}
 export function dateLabel(date: string) { return slotDate(date,'12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}); }
 export function timeSlots() {
   return Array.from({length:22},(_,i)=>String(11+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00'));
